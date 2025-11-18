@@ -8,3 +8,4 @@ edition = "2018"
 kak = { git = "https://github.com/eburghar/kak.rs.git", tag = "v0.1.2" }
 # kak = { path = "../kak" }
 yew-ansi = { git = "https://github.com/eburghar/yew-ansi.git", default-features = false }
+tempfile = "3.10"

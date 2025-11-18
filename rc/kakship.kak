@@ -18,8 +18,16 @@ define-command -hidden -docstring "set modeline using kakship" starship-modeline
 		#                     kak_opt_lsp_modeline_code_actions, kak_opt_lsp_modeline_progress, kak_opt_lsp_modeline
 		dir=${kak_buffile%/*}
 		[ "$dir" != "$kak_buffile" ] && cd $dir
-		printf "eval -client '%s' 'set-option window modelinefmt %%{%s}'" \
-			"$kak_client" "$(kakship prompt)" | kak -p ${kak_session}
+		out=$(kakship prompt)
+		tmp="$(mktemp -t kakship_modeline.XXXXXX)"
+		printf "%s" "$out" > "$tmp"
+		{
+			printf "evaluate-commands -client '%s' %%{\n" "$kak_client"
+			printf "set-option window modelinefmt_right_align false\n"
+			printf "set-option window modelinefmt %%sh{ cat %s }\n" "$tmp"
+			printf "}\n"
+		} | kak -p ${kak_session}
+		rm -f "$tmp"
 	} > /dev/null 2>&1 < /dev/null & }
 }
 
