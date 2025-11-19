@@ -16,11 +16,12 @@ define-command -hidden -docstring "set modeline using kakship" starship-modeline
 		# trigger var export: kak_buffile, kak_session, kak_client, kak_config, kak_cursor_line, kak_buf_line_count
 		#                     kak_opt_lsp_diagnostic_error_count, kak_opt_lsp_diagnostic_warning_count,  kak_opt_lsp_diagnostic_hint_count
 		#                     kak_opt_lsp_modeline_code_actions, kak_opt_lsp_modeline_progress, kak_opt_lsp_modeline
-		dir=${kak_buffile%/*}
-		[ "$dir" != "$kak_buffile" ] && cd $dir
-		printf "eval -client '%s' 'set-option window modelinefmt %%{%s}'" \
-			"$kak_client" "$(kakship prompt)" | kak -p ${kak_session}
-	} > /dev/null 2>&1 < /dev/null & }
+	dir=${kak_buffile%/*}
+	[ "$dir" != "$kak_buffile" ] && cd $dir
+	width=${kak_window_width:-${kak_client_width:-80}}
+	printf "eval -client '%s' 'set-option window modelinefmt %%{%s}'" \
+		"$kak_client" "$(kakship prompt --terminal-width "$width")" | kak -p ${kak_session}
+} > /dev/null 2>&1 < /dev/null & }
 }
 
 define-command -docstring "disable starship modeline" kakship-disable %{
